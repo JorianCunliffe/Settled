@@ -589,3 +589,26 @@ model WebhookLog {
   @@unique([source, payloadHash])
   @@map("webhook_logs")
 }
+
+// ─── Screen Recording ─────────────────────────────────────────────────────────
+
+enum RecordingStatus {
+  pending
+  uploading
+  complete
+  failed
+}
+
+model Recording {
+  id          String          @id @default(uuid())
+  userId      String?
+  title       String?
+  storagePath String?
+  shareUrl    String?
+  status      RecordingStatus @default(pending)
+  durationMs  Int?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@map("recordings")
+}
